@@ -1,0 +1,3 @@
+Create collection :  db.createCollection('Employees')
+To show databases: show dbs
+To check created collection: show collections (mongodb is case sensitive collections should be written as Collections)
