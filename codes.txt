@@ -6,6 +6,7 @@ use dbs - to start using dbs
 use collection_name : to create new database
 db.createCollection('Employees') :  create collection in the database
 db.createColelction('Collection_name')
+
 show collections
 {} document
 db.Department.insertOne({Did:101,Dname:'MCA'}) : insertion of values in collection , and collection Department is created in the database Company
@@ -17,7 +18,7 @@ db.Employees.insertMany([{ Empid: 1, Empname: 'Arya', Salary: 30000 }, { Empid: 
 db.Employees.find() : prints the inserted data
 db.Employees.updateOne({Empname:'Sayali'},{$set:{Salary:25000}}) : update salary
 db.Employees.find({Empname:'Sayali'}) : find updated value
-db.Employees.updateMany({},{$set:{id}})
+db.Employees.updateMany({},{$set:{id}}) // set replaces value in db
 
 db.findOne({Hobbies:'Singing'})
 db.Employees.find({Hobbies:'Singing'}).count()
@@ -40,3 +41,11 @@ db.Employees.find({$or:[{Salary:20000},{EName:'Ram'}]})
 db.Employees.find({$nor:[{Salary:20000},{EName:'Ram'}]})
 db.Employees.updateOne({EName:'Ram'},{$inc:{Salary:100}})
 db.Employees.updateMany({},{$inc:{Salary:200}})
+db.Employees.find({}).sort({salary: 1})
+db.Employees.find({}).sort({salary: -1})
+
+db.Employees.aggregate([{$group:{_id:"$department",count: {$sum: 1}}}])
+db.Employees.aggregate([{$group: {__id:"$Salary",count: {$sum: 1}}}])
+
+db.Employees.updateOne({EName: 'Sanjay'},{$push:{Hobbies:'Basketball'}})
+db.Employees.find({EName: 'Sanjay'})
