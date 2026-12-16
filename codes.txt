@@ -49,3 +49,27 @@ db.Employees.aggregate([{$group: {__id:"$Salary",count: {$sum: 1}}}])
 
 db.Employees.updateOne({EName: 'Sanjay'},{$push:{Hobbies:'Basketball'}})
 db.Employees.find({EName: 'Sanjay'})
+
+update - add more hobbies
+db.Employees.updateMany({EName: {$in:['Girish','Raj','Anvi']}},{$push: {Hobbies: {$each: ["Basketball","Photography"]}}})
+
+Find Employees with multiple Hobbies
+The argument to $size must be a work on an array type, not work on a string 
+
+db.Employees.find({$expr: {$gt: [{$size: 'Hobbies'},1]}}) //gt- greater than
+db.Employees.find({$expr: {$lt: [{$size: 'Hobbies'},1]}}) //lt- less than
+
+db.Employees.updateOne({EName:'Gita'},{$unset:{Hobbies:' '}}) //removes hobbies field from Gita
+db.Employees.find({EName:'Gita'}) //to display gita's data
+db.Employees.updateMany({},{$unset:{Hobbies:' '}})
+
+//Adding specific date to a single employee
+db.Employees.updateOne({EName:'Ram'},{$set:{DOJ:new Date('2025-10-12')}}) //updateOne
+db.Employees.updateMany({},{$set:{DOJ:new Date('2025-01-01')}}) //updateMany
+
+db.Employees.updateMany({},{$set:{DOJ:new Date()}}) // if date is not specifies then current system date is taken
+
+db.Employees.find({DOJ:{gt:new Date("2025-11-01")}}) // find employees who joined after a specific date
+
+db.Employees.find({_id: ObjectId('')}, {EName:1, DOJ:1, Salary:1, _id:1})
+db.Employees.find({_id: ObjectId('')}, {EName:0, DOJ:0, Salary:0, _id:0})
