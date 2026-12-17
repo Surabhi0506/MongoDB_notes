@@ -84,3 +84,10 @@ db.Employees.find({name:{$regex:/a/,$options'i'}}) #find employees with letter e
 
 db.Employees.find({_id:ObjectId(' '),},{Name:1,Salary:1,_id:0})
 
+db.Employee.updateMany({ID:{$in:[1,2]}},{$unset:{Salary:''}})
+
+db.Employee.deleteOne({Name:'Shreya'})
+db.Employee.deleteMany({Salary:15000})
+
+db.Employees.drop()
+db.dropDatabase()
