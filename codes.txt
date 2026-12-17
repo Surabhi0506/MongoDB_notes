@@ -73,3 +73,14 @@ db.Employees.find({DOJ:{gt:new Date("2025-11-01")}}) // find employees who joine
 
 db.Employees.find({_id: ObjectId('')}, {EName:1, DOJ:1, Salary:1, _id:1})
 db.Employees.find({_id: ObjectId('')}, {EName:0, DOJ:0, Salary:0, _id:0})
+
+db.Employee.find({Salary:{$ne:30000}})
+
+db.Employees.find({Empname:{$regex:/^S}}) // Empname begins with
+db.Employees.find({EName:{$regrex:'$s',options:'i'}})  // display data with small and capital letter both
+
+db.Employees.find({name:{$regex:/A$/,$options'i'}}) #Find employee name with first letter A 
+db.Employees.find({name:{$regex:/a/,$options'i'}}) #find employees with letter e in any position of name
+
+db.Employees.find({_id:ObjectId(' '),},{Name:1,Salary:1,_id:0})
+
